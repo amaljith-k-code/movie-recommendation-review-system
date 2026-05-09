@@ -1,0 +1,278 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<main class="main">
+  <!-- HERO SECTION -->
+  <div class="hero-section">
+    <!-- HERO SLIDE -->
+    <div class="hero-slide">
+      <div class="owl-carousel carousel-nav-center" id="hero-carousel">
+
+        <!-- SLIDE ITEM 1 -->
+        <div class="hero-slide-item">
+          <img src="{% static 'assets/img/black-banner.jpg' %}">
+          <div class="overlay"></div>
+          <div class="hero-slide-item-content">
+            <div class="item-content-wraper">
+              <div class="item-content-title top-down">
+                The Amazing Spider-Man
+              </div>
+              <div class="item-content-description top-down delay-4">
+                "The Amazing Spider-Man" follows Peter Parker as he embraces his spider-like abilities to battle enemies and uncover secrets about his past.
+              </div>
+              <div class="item-action top-down delay-6">
+                <a href="https://www.youtube.com/watch?v=nbp3Ra3Yp74&pp=ygUgdGhlIGFtYXppbmcgc3BpZGVyIG1hbiAyIHRyYWlsZXI%3D" class="btn btn-hover">
+                  <i class="bx bxs-right-arrow"></i>
+                  <span>Watch now</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE ITEM 2 -->
+        <div class="hero-slide-item">
+          <img src="{% static 'assets/img/john-wick.jpg' %}">
+          <div class="overlay"></div>
+          <div class="hero-slide-item-content">
+            <div class="item-content-wraper">
+              <div class="item-content-title top-down">
+                John Wick
+              </div>
+              <div class="item-content-description top-down delay-4">
+                "People keep asking if I'm back, and I haven't really had an answer. But now, yeah, I'm thinking I'm back!"
+              </div>
+              <div class="item-action top-down delay-6">
+                <a href="https://youtu.be/qEVUtrk8_B4?si=ZDWWTF525rH9lnEz" class="btn btn-hover">
+                  <i class="bx bxs-right-arrow"></i>
+                  <span>Watch now</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE ITEM 3 -->
+        <div class="hero-slide-item">
+          <img src="{% static 'assets/img/avanger.jpg' %}">
+          <div class="overlay"></div>
+          <div class="hero-slide-item-content">
+            <div class="item-content-wraper">
+              <div class="item-content-title top-down">
+                END GAME
+              </div>
+              <div class="item-content-description top-down delay-4">
+                "Avengers, assemble!" - Captain America
+              </div>
+              <div class="item-action top-down delay-6">
+                <a href="https://youtu.be/TcMBFSGVi1c?si=hXUcO6Bb87tm61uG" class="btn btn-hover">
+                  <i class="bx bxs-right-arrow"></i>
+                  <span>Watch now</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div> <!-- End of .owl-carousel -->
+    </div> <!-- End of .hero-slide -->
+  </div> <!-- End of .hero-section -->
+</main>
+
+  </section>
+</main>
+
+
+
+{% comment %} HERE IS THE CINEMA LIST {% endcomment %}
+<style>
+/* Container for the movie cards */
+.cinema-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  justify-items: center;
+}
+
+/* Individual Movie Card Style */
+.post-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%; /* Ensure the card takes up the full width of its grid cell */
+  max-width: 200px; /* Max width for consistency */
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #20232a; /* Dark background color */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.post-list:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Poster Section */
+.post-list .image-wrapper {
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+}
+
+.post-list .image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.post-list:hover .image-wrapper img {
+  transform: scale(1.05);
+}
+
+/* Text Section */
+.text-wrapper {
+  padding: 10px;
+  text-align: center;
+}
+
+.text-wrapper .movie-title {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #61dafb; /* Light blue color for title */
+  margin-bottom: 5px;
+}
+
+.text-wrapper .description-reviews {
+  font-size: 0.9rem;
+  color: #abb2bf; /* Light grey color for description */
+  margin-bottom: 10px;
+}
+
+/* Action Buttons */
+.action-button {
+  display: inline-block;
+  padding: 8px 15px;
+  font-size: 0.9rem;
+  color: #fff;
+  background-color: #61dafb; /* Light blue button color */
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.action-button:hover {
+  background-color: #21a1f1; /* Darker blue on hover */
+}
+
+.delete-button {
+  display: inline-block;
+  padding: 8px 15px;
+  font-size: 0.9rem;
+  color: #fff;
+  background-color: #ff6b6b; /* Light red button color */
+  border-radius: 5px;
+  text-decoration: none;
+  margin-top: 10px;
+}
+
+.delete-button:hover {
+  background-color: #ff4c4c; /* Darker red on hover */
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  .cinema-list {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .cinema-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+
+{% comment %} HERE IS THE CINEMA LIST {% endcomment %}
+<div class="cinema-list">
+  {% for cinema in cinema_list %}
+  {% url 'critic:cinema_detail' cinema.id as detail_url %}
+<div class="post-list" onclick="window.location.href='{{ detail_url }}'">
+    <!-- Poster Section -->
+    <div class="image-wrapper">
+      {% if cinema.poster_url %}
+        <img src="{{ cinema.poster_url }}" alt="{{ cinema.name }}">
+      {% else %}
+        <div style="color:white; padding:20px; text-align:center;">
+          No poster available
+        </div>
+      {% endif %}
+    </div>
+    <!-- Text Section -->
+    <div class="text-wrapper">
+      <div class="movie-title">{{ cinema.name }} - {{ cinema.genre }}</div>
+      <div class="description-reviews">
+        Description: {{ cinema.description|default:"No description available." }} <br>
+        Reviews: {{ cinema.review |default:"No reviews yet." }}
+      </div>
+        {% if user.is_authenticated and request.user == cinema.user %}
+          <a href="{% url 'critic:update_cinema' cinema.id %}" class="update-button">Update</a>
+          <a href="{% url 'critic:delete_cinema' cinema.id %}" class="delete-button" onclick="return confirm('Are you sure you want to delete this movie?');">Delete</a>
+        {% endif %}
+      </div>
+  </div>
+  {% endfor %}
+</div>
+
+<style>
+/* Pagination Styles */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.pagination a,
+.pagination span {
+    margin: 0 10px;
+    text-decoration: none;
+    color: #fff; /* White color for text */
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.pagination a:hover {
+    color: #ccc; /* Light grey color on hover */
+}
+</style>
+
+<div class="pagination">
+  {% if cinema_list.has_previous %}
+    <a href="?page={{ cinema_list.previous_page_number }}">Previous</a>
+  {% endif %}
+
+  <span>Page {{ cinema_list.number }} of {{ cinema_list.paginator.num_pages }}</span>
+
+  {% if cinema_list.has_next %}
+    <a href="?page={{ cinema_list.next_page_number }}">Next</a>
+  {% endif %}
+</div>
+
+
+<!-- JQUERY -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- OWL CAROUSEL -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+<!-- APP SCRIPT -->
+<script src="{% static 'assets/js/app.js' %}"></script>
+{% endblock %}
+

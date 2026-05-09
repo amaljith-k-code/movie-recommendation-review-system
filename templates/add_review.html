@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+.review-page {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+        url("{% static 'assets/img/cinema.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+    padding: 100px 20px 40px;
+    color: white;
+}
+
+.review-container {
+    max-width: 700px;
+    margin: auto;
+    background: rgba(34, 31, 31, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.review-container h1 {
+    color: #1f83ed;
+    margin-bottom: 10px;
+}
+
+.movie-name {
+    color: #ccc;
+    margin-bottom: 25px;
+}
+
+.review-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.review-form input,
+.review-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+}
+
+.review-form textarea {
+    resize: vertical;
+}
+
+.review-form button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(145deg, #1f83ed, #1a6fc7);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.review-form button:hover {
+    background: #1a6fc7;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #aaa;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: white;
+}
+</style>
+
+<div class="review-page">
+    <div class="review-container">
+        <h1>Write a Review</h1>
+        <p class="movie-name">Movie: {{ cinema.name }}</p>
+
+        <form method="POST" class="review-form">
+            {% csrf_token %}
+
+            <label>Review Title</label>
+            {{ form.title }}
+
+            <label>Your Review</label>
+            {{ form.review_text }}
+
+            <label>Rating out of 10</label>
+            {{ form.rating }}
+
+            <button type="submit">Submit Review</button>
+        </form>
+
+        <a href="{% url 'critic:cinema_detail' cinema.id %}" class="back-link">
+            Back to movie
+        </a>
+    </div>
+</div>
+
+{% endblock %}

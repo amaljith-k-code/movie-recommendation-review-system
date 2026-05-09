@@ -1,0 +1,554 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+:root {
+    --main-color: #1f83ed;
+    --body-bg: #181616;
+    --box-bg: rgba(34, 31, 31, 0.95);
+    --text-color: #ffffff;
+    --nav-height: 60px;
+    --accent-color: #ff4d4d;
+    --gradient-bg: linear-gradient(145deg, #1f83ed, #1a6fc7);
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    --border-radius: 12px;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        url("{% static 'assets/img/cinema.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+    font-family: "Cairo", sans-serif;
+    color: var(--text-color);
+    margin: 0;
+    padding-top: var(--nav-height);
+}
+
+.page-container {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 25px;
+    max-width: 1400px;
+    width: 100%;
+    margin: 25px auto;
+    padding: 0 25px;
+    flex-grow: 1;
+    z-index: 1;
+    box-sizing: border-box;
+}
+
+.cinema-info {
+    background: var(--box-bg);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+}
+
+.cinema-header {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 30px;
+    margin-bottom: 25px;
+}
+
+.cinema-poster {
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    height: 350px;
+    background: #111;
+}
+
+.cinema-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.cinema-poster:hover img {
+    transform: scale(1.05);
+}
+
+.no-poster {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
+.cinema-details h1 {
+    margin-top: 0;
+    color: var(--main-color);
+}
+
+.cinema-details p {
+    line-height: 1.6;
+}
+
+.review-btn {
+    display: inline-block;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.review-btn h3 {
+    color: #008CBA !important;
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.review-btn:hover h3 {
+    color: #1f83ed !important;
+}
+
+/* Trailer Section */
+.trailer-section {
+    margin-top: 25px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    width: 100%;
+}
+
+.trailer-thumbnail {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    background: var(--box-bg);
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+    transition: transform 0.3s ease;
+}
+
+.trailer-thumbnail:hover {
+    transform: scale(1.02);
+}
+
+.trailer-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+.trailer-thumbnail:hover img {
+    opacity: 0.8;
+}
+
+.play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.play-button::after {
+    content: '';
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 15px 0 15px 25px;
+    border-color: transparent transparent transparent var(--accent-color);
+    margin-left: 8px;
+}
+
+.play-button:hover {
+    background: var(--accent-color);
+}
+
+.play-button:hover::after {
+    border-color: transparent transparent transparent white;
+}
+
+.no-trailer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    background: var(--box-bg);
+    border-radius: var(--border-radius);
+    padding: 20px;
+}
+
+.no-trailer i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: var(--accent-color);
+}
+
+/* User Profile Section */
+.user-profile-section {
+    background: var(--box-bg);
+    padding: 15px 20px;
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+    margin-top: 25px;
+}
+
+.user-profile-section img {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    border-radius: 50%;
+    border: 2px solid var(--main-color);
+    object-fit: cover;
+    flex-shrink: 0;
+    display: block;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.user-profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.user-profile-info h2 {
+    font-size: 1.1rem;
+    margin: 0;
+    color: var(--main-color);
+    font-weight: 600;
+}
+
+.user-profile-info p {
+    font-size: 0.78rem;
+    margin: 0;
+    opacity: 0.55;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* Comments Section */
+.comments-section {
+    background: var(--box-bg);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 85px;
+    align-self: start;
+}
+
+.comment-form {
+    margin-bottom: 20px;
+}
+
+.comment-form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.comment-form input:focus {
+    outline: 2px solid var(--main-color);
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.comment-form input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.comment-form button {
+    width: 100%;
+    padding: 12px;
+    background: var(--gradient-bg);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.comment-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(31, 131, 237, 0.4);
+}
+
+.comment-item {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    transition: all 0.3s ease;
+}
+
+.comment-item:hover {
+    background: rgba(0, 0, 0, 0.3);
+    transform: translateX(5px);
+}
+
+.comment-item img {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+    border-radius: 50%;
+    border: 1px solid var(--main-color);
+    object-fit: cover;
+    flex-shrink: 0;
+    display: block;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.comment-text h3 {
+    font-size: 0.95rem;
+    margin: 0 0 2px 0;
+    color: var(--main-color);
+}
+
+.comment-text p {
+    font-size: 0.85rem;
+    margin: 0;
+    line-height: 1.4;
+    opacity: 0.9;
+}
+
+.no-comments {
+    opacity: 0.6;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 20px 0;
+}
+
+footer {
+    background: var(--box-bg);
+    padding: 15px;
+    text-align: center;
+    margin-top: auto;
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 1200px) {
+    .page-container {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .cinema-header {
+        grid-template-columns: 1fr;
+    }
+
+    .cinema-poster {
+        height: 400px;
+    }
+
+    .comments-section {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .cinema-details h1 {
+        font-size: 2rem;
+    }
+
+    .cinema-poster {
+        height: 300px;
+    }
+
+    .trailer-thumbnail {
+        height: 250px;
+    }
+
+    .user-profile-section img {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+    }
+
+    .comment-item img {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+    }
+}
+</style>
+
+<div class="page-container">
+
+    <!-- Left Column -->
+    <div class="main-content">
+
+        <!-- Cinema Info -->
+        <div class="cinema-info">
+
+            <div class="cinema-header">
+
+                <!-- Poster -->
+                <div class="cinema-poster">
+                    {% if cinema.poster_url %}
+                        <img src="{{ cinema.poster_url }}" alt="{{ cinema.name }}">
+                    {% elif cinema.img %}
+                        <img src="{{ cinema.img.url }}" alt="{{ cinema.name }}">
+                    {% else %}
+                        <div class="no-poster">No poster available</div>
+                    {% endif %}
+                </div>
+
+                <!-- Details -->
+                <div class="cinema-details">
+                    <h1>{{ cinema.name }} - {{ cinema.genre }}</h1>
+                    <p><strong>Year:</strong> {{ cinema.year }}</p>
+                    <p><strong>Description:</strong> {{ cinema.description }}</p>
+                    <p><strong>User reviews are below.</strong></p>
+
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'critic:add_review' cinema.id %}" class="review-btn">
+                            <h3>YOUR OPINION ABOUT THIS MOVIE</h3>
+                        </a>
+                    {% else %}
+                        <p>PLEASE LOGIN TO WRITE A REVIEW.</p>
+                    {% endif %}
+                </div>
+
+            </div>
+            <!-- End cinema-header -->
+
+            <!-- Trailer -->
+            <div class="trailer-section">
+                {% if cinema.trailer_link %}
+                    <div class="trailer-thumbnail" onclick="playTrailer('{{ cinema.trailer_link }}')">
+
+                        {% if cinema.trailer_thumbnail_url %}
+                            <img src="{{ cinema.trailer_thumbnail_url }}" alt="Trailer thumbnail">
+                        {% elif cinema.trailer_thumbnail %}
+                            <img src="{{ cinema.trailer_thumbnail.url }}" alt="Trailer thumbnail">
+                        {% else %}
+                            <img src="{% static 'assets/img/default-thumbnail.jpg' %}" alt="Trailer thumbnail">
+                        {% endif %}
+
+                        <div class="play-button"></div>
+                    </div>
+                {% else %}
+                    <div class="no-trailer">
+                        <i class="fas fa-film"></i>
+                        <p>Trailer not available</p>
+                    </div>
+                {% endif %}
+            </div>
+
+        </div>
+        <!-- End cinema-info -->
+
+        <!-- User Profile -->
+        <div class="user-profile-section">
+            {% if cinema.user.extras.profile_pic %}
+                <img src="{{ cinema.user.extras.profile_pic.url }}" alt="{{ cinema.user.username }}">
+            {% else %}
+                <img src="{% static 'images/default-profile.png' %}" alt="Default Profile">
+            {% endif %}
+
+            <div class="user-profile-info">
+                <h2>{{ cinema.user.username }}</h2>
+                <p>USER</p>
+            </div>
+        </div>
+
+    </div>
+    <!-- End main-content -->
+
+    <!-- Right Column: Reviews -->
+    <div class="comments-section">
+        <h2>User Reviews</h2>
+
+        {% for review in reviews %}
+            <div class="comment-item">
+
+                {% if review.user.extras.profile_pic %}
+                    <img src="{{ review.user.extras.profile_pic.url }}" alt="{{ review.user.username }}">
+                {% else %}
+                    <img src="{% static 'images/default-profile.png' %}" alt="Default Profile">
+                {% endif %}
+
+                <div class="comment-text">
+                    <h3>{{ review.title }} - ⭐ {{ review.rating }}/10</h3>
+                    <p><strong>{{ review.user.username }}</strong></p>
+                    <p>{{ review.review_text }}</p>
+
+                    <hr>
+
+                    <h4>Comments</h4>
+
+                    {% for reply in review.comments.all %}
+                        <p>
+                            <strong>{{ reply.user.username }}:</strong>
+                            {{ reply.comment }}
+                        </p>
+                    {% empty %}
+                        <p>No comments on this review yet.</p>
+                    {% endfor %}
+
+                    {% if user.is_authenticated %}
+                        <form method="POST" action="{% url 'critic:add_review_comment' review.id %}" class="comment-form">
+                            {% csrf_token %}
+                            <input type="text" name="comment" placeholder="Comment on this review..." required>
+                            <button type="submit">Post Comment</button>
+                        </form>
+                    {% else %}
+                        <p>Please login to comment on this review.</p>
+                    {% endif %}
+                </div>
+
+            </div>
+        {% empty %}
+            <p class="no-comments">No reviews yet. Be the first to review this movie!</p>
+        {% endfor %}
+    </div>
+    <!-- End comments-section -->
+
+</div>
+<!-- End page-container -->
+
+<script>
+function playTrailer(url) {
+    if (url) {
+        try {
+            new URL(url);
+            window.open(url, '_blank');
+        } catch {
+            alert('Sorry, the trailer link appears to be invalid.');
+        }
+    } else {
+        alert('No trailer available for this movie.');
+    }
+}
+</script>
+
+{% endblock %}

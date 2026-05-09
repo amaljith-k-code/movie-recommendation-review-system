@@ -1,0 +1,131 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="shortcut icon" type="x-icon" href="{% static 'assets/img/movie logo.png' %}">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Critic</title>
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;600;700;900&display=swap" rel="stylesheet">
+    <!-- OWL CAROUSEL -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" integrity="sha512-tS3S5qG0BlhnQROyJXvNjeEM4UpMXHrQfTGmbQ1gKmelCxlSEBUaxhRBj/EFTzpbP4RVSrpEikbmdJobCvhE3g==" crossorigin="anonymous" />
+    <!-- BOX ICONS -->
+    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+    <!-- APP CSS -->
+    <link rel="stylesheet" href="{% static 'assets/css/grid.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/app.css' %}">
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <div class="nav-wrapper">
+        <div class="container">
+            <div class="nav">
+                <a href="{% url 'critic:index' %}" class="logo">
+                    <i class='bx bx-movie-play bx-tada main-color'></i>Cinema <span class="main-color">Critic</span>
+                </a>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="{% url 'critic:index' %}">Home</a></li>
+                    <li><a href="{% url 'critic:detail' %}">About</a></li>
+
+                    {% if user.is_authenticated %}
+                        <li>Logged in as {{ user.username }}</li>
+                        <li><a href="{% url 'critic:logout' %}">Logout</a></li>
+                        <li><a href="{% url 'critic:add_cinema' %}">Add Cinema</a></li>
+                        <li><a href="{% url 'critic:edit_profile' %}"><button>Edit Profile</button></a></li>
+                    {% else %}
+                        <li><a href="{% url 'critic:login_page' %}">Login</a></li>
+                        <li><a href="{% url 'critic:register_page' %}">Register</a></li>
+                    {% endif %}
+                    <!-- Search Form and Genre Selection inside Navbar -->
+                    <li>
+                        <form method="GET" class="search-form">
+                            <input type="text" name="query" placeholder="Search">
+                            <button type="submit">Search</button>
+                        </form>
+                    </li>
+                    <li>
+                        <form method="GET" action="{% url 'critic:index' %}">
+                            <label for="genre">Choose a genre</label>
+                            <select name="genre" id="genre">
+                                <option value="Action">Action</option>
+                                <option value="Adventure">Adventure</option>
+                                <option value="Comedy">Comedy</option>
+                                <option value="Drama">Drama</option>
+                                <option value="Fantasy">Fantasy</option>
+                                <option value="Historical">Historical</option>
+                                <option value="Horror">Horror</option>
+                                <option value="Mystery">Mystery</option>
+                            </select>
+                            <button type="submit">Search</button>
+                        </form>
+                    </li>
+                </ul>
+
+                <!-- MOBILE MENU TOGGLE -->
+                <div class="hamburger-menu" id="hamburger-menu">
+                    <div class="hamburger"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% block content %}
+    {% endblock %}
+
+    <!-- FOOTER SECTION -->
+
+<footer class="section" style="padding: 20px 0;">
+    <div class="container-fluid">
+        <div class="row justify-content-center text-center">
+
+            <!-- Footer Logo, Phone, Email, Social -->
+            <div class="col-12 col-md-4 mx-auto" style="margin: 0 auto; float: none;">
+                <div class="content">
+                    <a href="{% url 'critic:index' %}" class="logo">
+                        <i class='bx bx-movie-play bx-tada main-color'></i>Cinema <span class="main-color">Critic</span>
+                    </a>
+                    <p><strong>Phone:</strong> +1 5589 55488 55</p>
+                    <p><strong>Email:</strong> info@example.com</p>
+                    <div class="social-list d-flex justify-content-center">
+                        <a href="https://twitter.com" class="social-item">
+                            <i class="bx bxl-twitter"></i>
+                        </a>
+                        <a href="https://facebook.com" class="social-item">
+                            <i class="bx bxl-facebook"></i>
+                        </a>
+                        <a href="https://instagram.com" class="social-item">
+                            <i class="bx bxl-instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com" class="social-item">
+                            <i class="bx bxl-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COPYRIGHT -->
+            <div class="col-12 mt-3">
+                <div class="copyright">
+                    © 2025 Cinema Critic. All Rights Reserved | Designed by Cinema Critic
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scroll Top -->
+    <a href="#" id="scroll-top-btn" class="scroll-top d-flex align-items-center justify-content-center">
+        <i class="bx bx-arrow-to-top"></i>
+    </a>
+
+</footer>
+<!-- END FOOTER SECTION -->
+</body>
+
+</html>

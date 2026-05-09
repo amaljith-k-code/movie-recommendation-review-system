@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+
+</style>
+
+<div class="page-container">
+    <!-- Cinema Info Section -->
+    <div class="cinema-info">
+        <div class="cinema-header">
+            <div class="cinema-poster">
+                <img src="{{ cinema.img.url }}" alt="{{ cinema.name }}">
+            </div>
+            <div class="cinema-details">
+                <h1>{{ cinema.name }} - {{ cinema.genre }}</h1>
+                <p><strong>Year:</strong> {{ cinema.year }}</p>
+                <p><strong>Description:</strong> {{ cinema.description }}</p>
+                <p><strong>Review:</strong> {{ cinema.review }}</p>
+            </div>
+        </div>
+        <div class="trailer-section">
+            {% if cinema.trailer_link %}
+                <div class="trailer-thumbnail" onclick="playTrailer('{{ cinema.trailer_link }}')">
+                    <img src="/api/placeholder/300/169" alt="Trailer thumbnail">
+                    <div class="play-button"></div>
+                </div>
+            {% else %}
+                <div class="no-trailer">
+                    <i class="fas fa-film"></i>
+                    <p>Trailer not available</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- User Profile Section -->
+    <div class="user-profile-section">
+        {% if cinema.user.extras.profile_pic %}
+            <img src="{{ cinema.user.extras.profile_pic.url }}" alt="User Profile">
+        {% else %}
+            <img src="/static/images/default-profile.png" alt="Default Profile">
+        {% endif %}
+        <div class="user-profile-info">
+            <h2>{{ cinema.user.username }}</h2>
+            <p>Movie Contributor</p>
+        </div>
+    </div>
+
+    <!-- Comments Section -->
+    <div class="comments-section">
+        <h2>Comments</h2>
+
+        {% if user.is_authenticated %}
+            <form method="POST" action="{% url 'critic:add_comment' cinema.id %}" class="comment-form">
+                {% csrf_token %}
+                <input type="text" name="comment" placeholder="Share your thoughts..." required>
+                <button type="submit">Post Comment</button>
+            </form>
+        {% else %}
+            <p>Please login to comment</p>
+        {% endif %}
+
+        {% for comment in comments %}
+            <div class="comment-item">
+                {% if comment.user.extras.profile_pic %}
+                    <img src="{{ comment.user.extras.profile_pic.url }}" alt="{{ comment.user.username }}">
+                {% else %}
+                    <img src="/static/images/default-profile.png" alt="Default Profile">
+                {% endif %}
+                <div class="comment-text">
+                    <h3>{{ comment.user.username }}</h3>
+                    <p>{{ comment.comment }}</p>
+                </div>
+            </div>
+        {% empty %}
+            <p class="no-comments">Be the first to share your thoughts!</p>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+function playTrailer(url) {
+    if (url) {
+        try {
+            new URL(url);
+            window.open(url, '_blank');
+        } catch {
+            alert('Sorry, the trailer link appears to be invalid.');
+        }
+    } else {
+        alert('No trailer available for this movie.');
+    }
+}
+</script>
+
+{% endblock %}
